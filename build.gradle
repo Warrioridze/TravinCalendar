@@ -1,0 +1,13 @@
+// Общий файл сборки Android-проекта TravinCalendar.
+// Настройки доступа к Google Sheets (ID таблицы, API-ключ) — в app/src/main/res/values/strings.xml
+// или через local.properties (см. README.md).
+// Плагины Android Gradle и Kotlin — версии, совместимые с Gradle 9.6.0 (AGP 9.4.0).
+// Репозитории (google(), mavenCentral()) определены в settings.gradle 
+// через dependencyResolutionManagement — дублировать их нельзя.
+plugins {
+    id 'com.android.application' version '9.4.0' apply false
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

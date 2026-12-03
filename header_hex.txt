@@ -1,0 +1,1 @@
+﻿len=17 hex=D0 9D D0 BE D1 8F D0 B1 D1 80 D1 8C 20 32 30 32 36

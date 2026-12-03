@@ -1,0 +1,26 @@
+﻿*.iml
+.gradle/
+/local.properties
+/.idea/
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+.DS_Store
+
+# Local/debug dumps and screenshots
+dump*.xml
+window_dump*.xml
+d_*.xml
+shot_*.png
+eventtime_*.txt
+build_err.txt
+_fix*.py
+_dbg.py
+
+apkcheck/
+platform-tools/

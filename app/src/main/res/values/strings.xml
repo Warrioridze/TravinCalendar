@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Турклуб</string>
+    <string name="app_title_full">Турклуб им. Глеба Травина</string>
+    <string name="calendar_subtitle">Календарь событий</string>
+    <string name="events_upcoming">Ближайшие события</string>
+    <string name="details_show">Подробнее</string>
+    <string name="details_hide">Скрыть</string>
+    <string name="label_event">Событие</string>
+    <string name="label_title">Название</string>
+    <string name="label_type">Тип</string>
+    <string name="label_date">Дата</string>
+    <string name="label_time">Время</string>
+    <string name="label_location">Место</string>
+    <string name="label_description">Описание</string>
+    <string name="label_link">Ссылка</string>
+    <string name="label_open_link">Открыть ссылку</string>
+    <string name="reminder_set">Напоминание поставлено</string>
+    <string name="label_reminder">Поставить напоминание</string>
+    <string name="new_events_title">Новые события</string>
+    <string name="new_events_channel_name">Новые события</string>
+
+    <string name="reminder_notify_title">Напоминание</string>
+    <string name="remind_at">Напомнить %1$s</string>
+    <string name="reminder_channel_name">Напоминания</string>
+
+    <!-- Зелёная плашка «ЗАВЕРШЕНО» (карточки прошедших событий) -->
+    <string name="done">ЗАВЕРШЕНО</string>
+
+    <!-- Настройки: «Мои напоминания», «Мы» и «О приложении» -->
+    <string name="my_reminders">Мои напоминания</string>
+    <string name="my_we">Мы ВКонтакте</string>
+    <string name="vk_tourclub_url">https://vk.ru/tourclubkamchatka</string>
+    <string name="about_app">О приложении</string>
+    <string name="time_start">"Начало в "</string>
+    <string name="about_version">Версия 1.0</string>
+    <string name="about_developer">Разработка и дизайн: Перешеин Роман</string>
+    <string name="delete_reminder">Удалить</string>
+    <string name="no_reminders">Напоминания не установлены</string>
+    <string name="calendar_not_available">Нет доступного календаря для напоминаний</string>
+
+    <string name="type_club">Событие клуба</string>
+    <string name="type_vod">Водный туризм</string>
+    <string name="type_hiking">Пешеходный туризм</string>
+    <string name="type_ski">Лыжный туризм</string>
+    <string name="type_attest">Аттестация</string>
+    <string name="type_lektsiya">Лекция</string>
+    <string name="type_tursection">Турсекция</string>
+    <string name="type_proch">Прочее</string>
+
+    <string name="error_sheets_not_configured">Заполните ID таблицы и API-ключ в res/values/strings.xml (см. README).</string>
+    <string name="error_fetch_failed">Не удалось загрузить события. Проверьте интернет и настройки таблицы (ID, лист, ключ).</string>
+    <string name="error_url_load">Не удалось загрузить таблицу по ссылке — проверьте интернет и URL.</string>
+    <string name="error_url_empty">Таблица по ссылке не содержит событий — проверьте формат таблицы.</string>
+
+    <!-- Таблица по прямой ссылке (вариант без Google Sheets): ссылка на файл CSV или JSON,
+         отдающийся по GET. Если не задано (значение-заглушка) — проверяется Google Таблица. -->
+    <string name="table_url">https://docs.google.com/spreadsheets/d/e/2PACX-1vSUK9uq3eph5xcVw4J4rjVNBi-abYfkSRTv1sJzjz4YNQG3wL8IsQl48uCr4JWmXle9eCZG9gf_CKoI/pub?output=csv</string>
+
+    <!-- Настройки доступа к Google Sheets -->
+    <string name="gsheets_spreadsheet_id">ВСТАВЬТЕ_ID_ТАБЛИЦЫ_СЮДА</string>
+    <string name="gsheets_sheet_name">Лист1</string>
+    <string name="gsheets_api_key">ВСТАВЬТЕ_API_KEY_СЮДА</string>
+</resources>

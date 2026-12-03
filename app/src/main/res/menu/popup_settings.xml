@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_my_reminders"
+        android:title="@string/my_reminders" />
+    <item
+        android:id="@+id/action_my_vk"
+        android:title="@string/my_we"
+        android:icon="@drawable/vk_icon" />
+    <item
+        android:id="@+id/action_about_app"
+        android:title="@string/about_app" />
+</menu>

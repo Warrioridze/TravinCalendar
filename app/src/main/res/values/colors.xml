@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Основная палитра приложения — адаптация цветов логотипа клуба -->
+    <color name="primary">#00695c</color>
+    <color name="primary_dark">#004a3f</color>
+    <color name="primary_light">#b2dfdb</color>
+
+    <color name="accent">#ff6d00</color>
+    <color name="accent_light">#ffab40</color>
+
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#616161</color>
+    <color name="day_past">#a0a0a0</color>
+    <color name="background">#fafafa</color>
+    <color name="card">#ffffff</color>
+    <!-- Серый фон карточки прошедшего по времени события -->
+    <color name="card_past">#e0e0e0</color>
+
+    <!-- Красная заливка кнопки «Удалить» -->
+    <color name="delete_red">#c62828</color>
+
+    <!-- Зелёная плашка «ЗАВЕРШЕНО» на карточках прошедших событий -->
+    <color name="done">#4caf50</color>
+
+    <!-- Цвета категорий событий -->
+    <color name="type_club">#E53935</color>
+    <color name="type_vod">#0277bd</color>
+    <color name="type_hiking">#2e7d32</color>
+    <color name="type_ski">#0288d1</color>
+    <color name="type_attest">#C62828</color>
+    <color name="type_lektsiya">#7B1FA2</color>
+    <color name="type_tursection">#00897B</color>
+    <color name="type_proch">#424242</color>
+</resources>
