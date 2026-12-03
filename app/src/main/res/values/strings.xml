@@ -34,6 +34,10 @@
     <string name="about_app">О приложении</string>
     <string name="time_start">"Начало в "</string>
     <string name="about_version">Версия 1.0 (03.12.2026)</string>
+    <string name="update_available_title">Доступно обновление</string>
+    <string name="update_available_message">Доступна новая версия %1$s. Обновить приложение?</string>
+    <string name="update_action">Обновить</string>
+    <string name="update_later">Позже</string>
     <string name="about_developer">Разработка и дизайн: Перешеин Роман</string>
     <string name="delete_reminder">Удалить</string>
     <string name="no_reminders">Напоминания не установлены</string>

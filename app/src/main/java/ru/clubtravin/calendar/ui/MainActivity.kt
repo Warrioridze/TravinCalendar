@@ -158,6 +158,22 @@ class MainActivity : AppCompatActivity() {
 
         buildMonthGrid()
         loadEvents()
+        checkForUpdates()
+    }
+
+    private fun checkForUpdates() {
+        ru.clubtravin.calendar.api.UpdateChecker.check(this) { info ->
+            val url = info.apkUrl ?: info.htmlUrl
+            if (url.isBlank()) return@check
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.update_available_title)
+                .setMessage(getString(R.string.update_available_message, info.name.ifBlank { info.tag }))
+                .setPositiveButton(R.string.update_action) { _, _ ->
+                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                }
+                .setNegativeButton(R.string.update_later, null)
+                .show()
+        }
     }
 
     override fun onStart() {
