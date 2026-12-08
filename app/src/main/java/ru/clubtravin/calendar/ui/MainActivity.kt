@@ -266,7 +266,8 @@ class MainActivity : AppCompatActivity() {
             set(displayedMonth.get(Calendar.YEAR), displayedMonth.get(Calendar.MONTH), 1, 0, 0, 0)
         }
         val daysInMonth = firstOfMonth.getActualMaximum(Calendar.DAY_OF_MONTH)
-        val startOffset = firstOfMonth.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY
+        // Monday-first: Mon=0 ... Sun=6
+        val startOffset = (firstOfMonth.get(Calendar.DAY_OF_WEEK) + 5) % 7
 
         val cells = mutableListOf<MonthCell>()
         for (position in 0 until 42) {

@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/background">
+    android:background="@color/primary"
+    android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -76,7 +77,8 @@
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:background="@color/background">
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
@@ -162,13 +164,13 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:orientation="horizontal">
-                            <TextView style="@style/CalendarWeekday" android:text="ВС" />
                             <TextView style="@style/CalendarWeekday" android:text="ПН" />
                             <TextView style="@style/CalendarWeekday" android:text="ВТ" />
                             <TextView style="@style/CalendarWeekday" android:text="СР" />
                             <TextView style="@style/CalendarWeekday" android:text="ЧТ" />
                             <TextView style="@style/CalendarWeekday" android:text="ПТ" />
                             <TextView style="@style/CalendarWeekday" android:text="СБ" />
+                            <TextView style="@style/CalendarWeekday" android:text="ВС" />
                         </LinearLayout>
 
                         <android.widget.GridLayout
