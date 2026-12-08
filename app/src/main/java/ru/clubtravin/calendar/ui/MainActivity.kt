@@ -105,6 +105,7 @@ class MainActivity : AppCompatActivity() {
                                 android.net.Uri.parse(getString(R.string.vk_tourclub_url))
                             )
                         )
+                        R.id.action_check_updates -> checkForUpdates(manual = true)
                         R.id.action_about_app -> startActivity(AboutActivity.intent(this@MainActivity))
                     }
                     true
@@ -161,18 +162,24 @@ class MainActivity : AppCompatActivity() {
         checkForUpdates()
     }
 
-    private fun checkForUpdates() {
-        ru.clubtravin.calendar.api.UpdateChecker.check(this) { info ->
+    private fun checkForUpdates(manual: Boolean = false) {
+        val onUpdate: (ru.clubtravin.calendar.api.UpdateChecker.UpdateInfo) -> Unit = { info ->
             val url = info.apkUrl ?: info.htmlUrl
-            if (url.isBlank()) return@check
-            androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle(R.string.update_available_title)
-                .setMessage(getString(R.string.update_available_message, info.name.ifBlank { info.tag }))
-                .setPositiveButton(R.string.update_action) { _, _ ->
-                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
-                }
-                .setNegativeButton(R.string.update_later, null)
-                .show()
+            if (url.isNotBlank() && !isFinishing && !isDestroyed) {
+                androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.update_available_title)
+                    .setMessage(getString(R.string.update_available_message, info.name.ifBlank { info.tag }))
+                    .setPositiveButton(R.string.update_action) { _, _ ->
+                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                    }
+                    .setNegativeButton(R.string.update_later, null)
+                    .show()
+            }
+        }
+        if (manual) {
+            ru.clubtravin.calendar.api.UpdateChecker.checkManual(this, onUpdate)
+        } else {
+            ru.clubtravin.calendar.api.UpdateChecker.check(this, onUpdate)
         }
     }
 

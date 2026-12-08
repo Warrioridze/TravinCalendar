@@ -3,6 +3,7 @@ package ru.clubtravin.calendar.api
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -14,33 +15,60 @@ object UpdateChecker {
     data class UpdateInfo(val tag: String, val name: String, val htmlUrl: String, val apkUrl: String?)
 
     fun check(activity: Activity, onUpdate: (UpdateInfo) -> Unit) {
+        checkInternal(activity, manual = false, onUpdate = onUpdate)
+    }
+
+    fun checkManual(activity: Activity, onUpdate: (UpdateInfo) -> Unit) {
+        checkInternal(activity, manual = true, onUpdate = onUpdate)
+    }
+
+    private fun checkInternal(activity: Activity, manual: Boolean, onUpdate: (UpdateInfo) -> Unit) {
         Thread {
             try {
                 val conn = (URL(LATEST_RELEASE_URL).openConnection() as HttpURLConnection).apply {
                     requestMethod = "GET"
-                    connectTimeout = 8000
-                    readTimeout = 8000
+                    connectTimeout = 10000
+                    readTimeout = 10000
                     setRequestProperty("Accept", "application/vnd.github+json")
                     setRequestProperty("User-Agent", "TravinCalendar-Android")
                 }
                 val code = conn.responseCode
-                if (code != 200) { conn.disconnect(); return@Thread }
-                val body = conn.inputStream.bufferedReader().use { it.readText() }
+                val body = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                    ?.bufferedReader()?.use { it.readText() }.orEmpty()
                 conn.disconnect()
+                if (code !in 200..299) {
+                    if (manual) toast(activity, "Не удалось проверить обновления (HTTP $code)")
+                    return@Thread
+                }
                 val json = JSONObject(body)
                 val tag = json.optString("tag_name", "")
                 val name = json.optString("name", tag)
                 val htmlUrl = json.optString("html_url", "")
                 val apkUrl = findApkUrl(json)
-                if (tag.isBlank()) return@Thread
+                if (tag.isBlank()) {
+                    if (manual) toast(activity, "Не удалось проверить обновления")
+                    return@Thread
+                }
                 val current = currentVersionName(activity)
                 if (isNewer(tag, current)) {
-                    activity.runOnUiThread { onUpdate(UpdateInfo(tag, name, htmlUrl, apkUrl)) }
+                    activity.runOnUiThread {
+                        if (!activity.isFinishing && !activity.isDestroyed) onUpdate(UpdateInfo(tag, name, htmlUrl, apkUrl))
+                    }
+                } else if (manual) {
+                    toast(activity, "Установлена последняя версия ($current)")
                 }
-            } catch (_: Exception) {
-                // silently ignore network/parse errors
+            } catch (e: Exception) {
+                if (manual) toast(activity, "Не удалось проверить обновления")
             }
         }.start()
+    }
+
+    private fun toast(activity: Activity, msg: String) {
+        activity.runOnUiThread {
+            if (!activity.isFinishing && !activity.isDestroyed) {
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun findApkUrl(json: JSONObject): String? {

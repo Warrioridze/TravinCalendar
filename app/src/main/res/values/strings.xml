@@ -38,6 +38,9 @@
     <string name="update_available_message">Доступна новая версия %1$s. Обновить приложение?</string>
     <string name="update_action">Обновить</string>
     <string name="update_later">Позже</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_latest">Установлена последняя версия</string>
+    <string name="update_error">Не удалось проверить обновления</string>
     <string name="about_developer">Разработка и дизайн: Перешеин Роман</string>
     <string name="delete_reminder">Удалить</string>
     <string name="no_reminders">Напоминания не установлены</string>
