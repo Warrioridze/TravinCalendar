@@ -10,7 +10,7 @@ import java.net.URL
 
 object UpdateChecker {
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/Warrioridze/TravinCalendar/releases/latest"
+        "https://api.github.com/repos/travin-club/TravinCalendar/releases/latest"
 
     data class UpdateInfo(val tag: String, val name: String, val htmlUrl: String, val apkUrl: String?)
 
