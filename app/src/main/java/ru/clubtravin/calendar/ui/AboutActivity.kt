@@ -19,6 +19,12 @@ class AboutActivity : AppCompatActivity() {
             setDisplayHomeAsUpEnabled(true)
             title = getString(R.string.about_app)
         }
+
+        findViewById<android.view.View>(R.id.checkUpdatesButton).setOnClickListener {
+            ru.clubtravin.calendar.api.UpdateChecker.checkManual(this) { info ->
+                ru.clubtravin.calendar.api.UpdateChecker.showUpdateDialog(this, info)
+            }
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =

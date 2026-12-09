@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import ru.clubtravin.calendar.R
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -13,6 +15,19 @@ object UpdateChecker {
         "https://api.github.com/repos/travin-club/TravinCalendar/releases/latest"
 
     data class UpdateInfo(val tag: String, val name: String, val htmlUrl: String, val apkUrl: String?)
+
+    fun showUpdateDialog(activity: Activity, info: UpdateInfo) {
+        val url = info.apkUrl ?: info.htmlUrl
+        if (url.isBlank() || activity.isFinishing || activity.isDestroyed) return
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.update_available_title)
+            .setMessage(activity.getString(R.string.update_available_message, info.name.ifBlank { info.tag }))
+            .setPositiveButton(R.string.update_action) { _, _ ->
+                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            }
+            .setNegativeButton(R.string.update_later, null)
+            .show()
+    }
 
     fun check(activity: Activity, onUpdate: (UpdateInfo) -> Unit) {
         checkInternal(activity, manual = false, onUpdate = onUpdate)

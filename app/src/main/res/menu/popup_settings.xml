@@ -8,9 +8,6 @@
         android:title="@string/my_we"
         android:icon="@drawable/vk_icon" />
     <item
-        android:id="@+id/action_check_updates"
-        android:title="@string/update_check" />
-    <item
         android:id="@+id/action_about_app"
         android:title="@string/about_app" />
 </menu>
