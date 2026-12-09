@@ -123,8 +123,8 @@ class MainActivity : AppCompatActivity() {
         monthHeader = findViewById(R.id.monthHeader)
         displayedMonth = Calendar.getInstance()
         monthHeader.text = DateFormatter.monthYearHeader(displayedMonth.timeInMillis)
-        findViewById<TextView>(R.id.prevMonth).setOnClickListener { shiftMonth(-1) }
-        findViewById<TextView>(R.id.nextMonth).setOnClickListener { shiftMonth(1) }
+        findViewById<android.view.View>(R.id.prevMonth).setOnClickListener { shiftMonth(-1) }
+        findViewById<android.view.View>(R.id.nextMonth).setOnClickListener { shiftMonth(1) }
         findViewById<TextView>(R.id.todayBtn).setOnClickListener {
             val now = Calendar.getInstance()
             displayedMonth = Calendar.getInstance().apply { set(now.get(Calendar.YEAR), now.get(Calendar.MONTH), 1, 0, 0, 0) }
